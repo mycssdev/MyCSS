@@ -39,8 +39,10 @@ SKIP_TYPES = {"string", "typography"}  # icon style strings, Penpot composite st
 # brand colour and is opt-in with data-accent="rebecca".
 # v2.18: the deprecated data-accent="brand" alias is gone.
 
+# v2.20 (2026-11-29): the default typeface is Cascade Sans (the My.CSS name for
+# TikTok Sans, OFL 1.1); Montserrat stays as data-typeface="montserrat".
 DEFAULTS = {"gray": "slate", "accent": "base", "mode": "light",
-            "density": "comfortable", "typeface": "montserrat", "depth": "soft",
+            "density": "comfortable", "typeface": "cascade-sans", "depth": "soft",
             "shape": "subtle", "motion": "full"}
 
 # Depth v0.3 (2026-09-13): geometry is a fixed octave ladder in
@@ -353,6 +355,11 @@ def emit_semantic_spacing(indent="  "):
             for name, ref in SEMANTIC_SPACING.items()]
 
 
+def theme_key(name):
+    """Theme name -> data-attribute value: "Cascade Sans" -> "cascade-sans"."""
+    return name.lower().replace(" ", "-")
+
+
 def theme_sets(data, group, name):
     for t in data["$themes"]:
         if t["group"] == group and t["name"] == name:
@@ -415,7 +422,7 @@ def build_tokens_css(data):
     # blocks re-declare it from canonical
     out.append(f"    {PREFIX}threshold: var({PREFIX}threshold-{DEFAULTS['density']});")
     out.append(container_padding_line(DEFAULTS["density"]))
-    out.append("    /* default theme: slate gray, base accent, comfortable, montserrat, soft depth */")
+    out.append("    /* default theme: slate gray, base accent, comfortable, cascade sans, soft depth */")
     for s in [f"semantic/gray-{DEFAULTS['gray']}", f"semantic/accent-{DEFAULTS['accent']}",
               f"semantic/typeface-{DEFAULTS['typeface']}"]:
         out += emit_set(res, s, "    ")
@@ -435,7 +442,7 @@ def build_tokens_css(data):
         for t in data["$themes"]:
             if t["group"] != group:
                 continue
-            key = t["name"].lower()
+            key = theme_key(t["name"])
             sel = f'[data-{attr}="{key}"]'
             out.append(f'  {sel} {{')
             for s in theme_sets(data, group, t["name"]):
@@ -447,7 +454,7 @@ def build_tokens_css(data):
     for t in data["$themes"]:
         if t["group"] != "Depth":
             continue
-        key = t["name"].lower()
+        key = theme_key(t["name"])
         out.append(f'  [data-depth="{key}"] {{')
         out += depth_shadow_lines(res, key, "    ")
         out.append("  }")
@@ -456,7 +463,7 @@ def build_tokens_css(data):
         for t in data["$themes"]:
             if t["group"] != group:
                 continue
-            key = t["name"].lower()
+            key = theme_key(t["name"])
             out.append(f'  [data-{attr}="{key}"] {{')
             out += fn(res, key, "    ")
             out.append("  }")

@@ -1,4 +1,4 @@
-/*! MyCSS tokens v0.1.0-alpha.1 — generated 2026-11-28 from tokens.all-in-one.json.
+/*! MyCSS tokens v0.1.0-alpha.1 — generated 2026-11-29 from tokens.all-in-one.json.
  *  Do not edit by hand; run packages/design/build/generate_css.py.
  *  Requires: CSS round(), light-dark() — Baseline 2024. */
 @layer mycss.tokens {
@@ -1986,7 +1986,7 @@
     --my-threshold-max: var(--my-container-max-width);
     --my-threshold: var(--my-threshold-comfortable);
     --my-container-padding: var(--my-container-padding-comfortable);
-    /* default theme: slate gray, base accent, comfortable, montserrat, soft depth */
+    /* default theme: slate gray, base accent, comfortable, cascade sans, soft depth */
     --my-neutral-1: var(--my-slate-1);
     --my-neutral-2: var(--my-slate-2);
     --my-neutral-3: var(--my-slate-3);
@@ -2085,7 +2085,7 @@
     --my-accent-dark-alpha-a12: var(--my-base-dark-alpha-a12);
     --my-accent-contrast: #ffffff;
     --my-accent-text: var(--my-base-11);
-    --my-family-primary: Montserrat, system-ui, -apple-system, 'Noto Sans JP', sans-serif;
+    --my-family-primary: 'Cascade Sans', system-ui, -apple-system, 'Noto Sans JP', sans-serif;
     --my-family-secondary: Georgia, 'Times New Roman', 'Noto Serif JP', serif;
     --my-family-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, 'Noto Sans JP', monospace;
     --my-dir: 1;  /* v2.17: -1 under RTL; flips start/end shadows */
@@ -4002,6 +4002,11 @@
     --my-region-xl: var(--my-spacing-9xl);
     --my-threshold: var(--my-width-2xl);
     --my-container-padding: var(--my-container-padding-spacious);
+  }
+  [data-typeface="cascade-sans"] {
+    --my-family-primary: 'Cascade Sans', system-ui, -apple-system, 'Noto Sans JP', sans-serif;
+    --my-family-secondary: Georgia, 'Times New Roman', 'Noto Serif JP', serif;
+    --my-family-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, 'Noto Sans JP', monospace;
   }
   [data-typeface="montserrat"] {
     --my-family-primary: Montserrat, system-ui, -apple-system, 'Noto Sans JP', sans-serif;

@@ -3,6 +3,7 @@
 // Generated CSS (tokens, utilities) is inlined as plain CSS; authored
 // layers (composition, blocks) come in as SCSS modules.
 @use "layers";
+@use "fonts";
 @use "../../dist/css/mycss-tokens";
 @use "base";
 @use "../../../composition/src/scss/composition";

@@ -2,7 +2,7 @@
 """MyCSS brand kits -> dist/css/brandkits/mycss.brandkit.<name>.css
 
 A brand kit is for a brand whose colours or type fall outside the built-in
-choices (27 accent hues, 6 grays, 5 typefaces). One JSON file per brand in
+choices (27 accent hues, 6 grays, 6 typefaces). One JSON file per brand in
 packages/design/brandkits/; one CSS file out, loaded after mycss.css:
 
     <link rel="stylesheet" href="css/mycss.css">
@@ -63,7 +63,7 @@ def load_scales(data, dark):
 
 
 def theme_names(data, group):
-    return [t["name"].lower() for t in data["$themes"] if t["group"] == group]
+    return [G.theme_key(t["name"]) for t in data["$themes"] if t["group"] == group]
 
 
 def check_hex(value, where):
