@@ -1,8 +1,11 @@
 // MyCSS bundle entry — compiled by `npm run build:css` to
 // packages/design/dist/css/mycss.css.
 // Generated CSS (tokens, utilities) is inlined as plain CSS; authored
-// layers (composition, later blocks) come in as SCSS modules.
+// layers (composition, blocks) come in as SCSS modules.
 @use "layers";
+@use "fonts";
 @use "../../dist/css/mycss-tokens";
+@use "base";
 @use "../../../composition/src/scss/composition";
+@use "../../../ui/src/scss/blocks";
 @use "../../dist/css/mycss-utilities";

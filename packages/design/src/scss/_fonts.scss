@@ -1,0 +1,24 @@
+// MyCSS fonts — the default typeface, Cascade Sans (tokens v2.20).
+//
+// Cascade Sans is the MyCSS name for TikTok Sans, Copyright 2024 TikTok Inc.,
+// SIL Open Font License 1.1. Licence and details:
+// packages/design/dist/fonts/cascade-sans/
+//
+// The browser downloads the file only when text is set in "Cascade Sans", so
+// a page that picks another data-typeface (or a brand kit with its own
+// families) never fetches it.
+//
+// The URL is relative to dist/css/mycss.css. If you serve the font from
+// somewhere else, set it when you load this module:
+//   @use "fonts" with ($cascade-sans-url: "/assets/fonts/cascade-sans-variable.woff2");
+$cascade-sans-url: "../fonts/cascade-sans/cascade-sans-variable.woff2" !default;
+
+@font-face {
+  font-family: "Cascade Sans";
+  src: url($cascade-sans-url) format("woff2");
+  font-weight: 300 900; // variable weight axis
+  // The slant axis runs 0 to 6 degrees. Declaring the range makes
+  // font-style: italic use the designed oblique, not a synthesised one.
+  font-style: oblique 0deg 6deg;
+  font-display: swap;
+}
